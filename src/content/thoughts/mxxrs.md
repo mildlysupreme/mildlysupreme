@@ -2,7 +2,6 @@
 title: MXXRS, a brand before the first drop
 date: 2026-12-27
 description: MXXRS makes apparel and drinks for people who train like athletes and work like founders. The waitlist is open, the first drop is in the works.
-art: mxxrs
 ---
 
 MXXRS, say "maxxers", is for people who train like athletes and work like founders. Caps and tees, drinks for hard sessions and long days, released in drops.

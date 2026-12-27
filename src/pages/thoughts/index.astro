@@ -1,19 +1,24 @@
 ---
-import PostCard from '../../components/PostCard.astro'
+import Row from '../../components/Row.astro'
 import Base from '../../layouts/Base.astro'
-import { getPosts } from '../../site'
+import { formatDate, getPosts } from '../../site'
 
 const posts = await getPosts()
 ---
 
 <Base
   title="Thoughts"
-  description="Articles and updates by Tim de Vries on AI, product, design and building ventures."
+  description="Articles by Tim de Vries on AI, product, design and building ventures."
 >
-  <div class="page">
-    <h1 class="enter">Thoughts</h1>
-    <div class="cards">
-      {posts.map((post) => <PostCard post={post} />)}
-    </div>
-  </div>
+  <Row label="Thoughts">
+    <ul class="table posts">
+      {posts.map((post) => (
+        <li data-reveal>
+          <a href={`/thoughts/${post.id}`} draggable="false"><span class="name" style={`view-transition-name: post-${post.id}`}>{post.data.title}</span></a>
+          <span class="detail">{post.data.description}</span>
+          <time class="end" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        </li>
+      ))}
+    </ul>
+  </Row>
 </Base>

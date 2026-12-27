@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets'
+import Row from '../../components/Row.astro'
 import Base from '../../layouts/Base.astro'
 import { getCategories } from '../../site'
 
@@ -17,9 +18,9 @@ const { title, items } = category.data
 ---
 
 <Base title={`${title} - Nice things`} description={`${title} I like, picked by Tim de Vries.`}>
-  <div class="page">
-    <h1 class="crumbs">
-      <a href="/nice-things">Nice things</a>
+  <Row>
+    <h1 slot="label" class="crumbs">
+      <a class="draw" href="/nice-things">Nice things</a>
       <span aria-hidden="true">/</span>
       <strong>{title}</strong>
     </h1>
@@ -29,33 +30,33 @@ const { title, items } = category.data
       items.map((item, i) => (
         <section class="thing">
           {item.images.map((img, j) => (
-            <div class="photo" data-reveal>
-              <Image
-                src={img.src}
-                alt={img.alt}
-                widths={[600, 900, 1200, 1600]}
-                sizes="(min-width: 810px) 48vw, 100vw"
-                loading={i === 0 && j < 2 ? 'eager' : 'lazy'}
-              />
+            <div class="photo">
+              <div class="shot">
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  widths={[800, 1200, 1600]}
+                  sizes="(min-width: 760px) 75vw, 100vw"
+                  loading={i === 0 && j === 0 ? 'eager' : 'lazy'}
+                />
+              </div>
             </div>
           ))}
-          <div class="about" data-reveal>
-            <h2>{item.name}</h2>
-            {item.description && <p class="description">{item.description}</p>}
-            {(item.source || item.credit) && (
-              <p class="source">
-                <em>
-                  {item.source && (
-                    <>Source: <a href={item.source.url}>{item.source.name}</a></>
-                  )}
-                  {item.source && item.credit && ' · '}
-                  {item.credit && <>Photos: {item.credit}</>}
-                </em>
-              </p>
-            )}
-          </div>
+          <h2 data-reveal>{item.name}</h2>
+          {item.description && <p class="description" data-reveal>{item.description}</p>}
+          {(item.source || item.credit) && (
+            <p class="source" data-reveal>
+              <em>
+                {item.source && (
+                  <>Source: <a href={item.source.url}>{item.source.name}</a></>
+                )}
+                {item.source && item.credit && ' · '}
+                {item.credit && <>Photos: {item.credit}</>}
+              </em>
+            </p>
+          )}
         </section>
       ))
     )}
-  </div>
+  </Row>
 </Base>

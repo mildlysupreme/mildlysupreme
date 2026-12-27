@@ -2,7 +2,6 @@
 title: Elitice, from a network to a library
 date: 2026-12-27
 description: Elitice started as a network for people who sell homes, cars and luxury. Ten weeks later it opens with something they can use the same day.
-art: elitice
 ---
 
 Elitice is for people who sell homes, cars and luxury: agents, dealers and advisers.
