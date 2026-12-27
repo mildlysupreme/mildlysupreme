@@ -148,6 +148,11 @@ img {
   height: 67px;
 }
 
+.topbar .home {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
 .topbar .mark,
 .topbar nav a:not(.active)::after {
   content: '';
@@ -841,6 +846,14 @@ pre {
 @media (max-width: 480px) {
   .topbar nav a[href^='mailto:'] {
     display: none;
+  }
+}
+
+/* Narrow phones: keep the name in the bar whole. */
+@media (max-width: 380px) {
+  .topbar,
+  .topbar nav {
+    gap: 9px;
   }
 }
 
