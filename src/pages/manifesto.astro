@@ -1,5 +1,5 @@
 ---
-import Row from '../components/Row.astro'
+import Art from '../components/Art.astro'
 import Base from '../layouts/Base.astro'
 ---
 
@@ -7,10 +7,9 @@ import Base from '../layouts/Base.astro'
   title="Manifesto"
   description="What Tim de Vries believes about AI, craft and the things worth building."
 >
-  <Row label="Manifesto">
-    <article class="prose">
-      <h1>For a more human future.</h1>
-
+  <article class="page post">
+    <Art name="manifesto" id="manifesto"><h1>For a more human future.</h1></Art>
+    <div class="prose enter" style="--delay: 90ms; --rise: 12px">
       <p>
         I believe the most important thing we can build is a world worth living in. One with
         more room for curiosity, care, and the kind of work that makes us feel human.
@@ -63,6 +62,6 @@ import Base from '../layouts/Base.astro'
         who has better things to do.
       </p>
       <p>That is the future I want to help make. More capable, more thoughtful, and more human.</p>
-    </article>
-  </Row>
+    </div>
+  </article>
 </Base>

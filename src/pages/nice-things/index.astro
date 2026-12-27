@@ -1,5 +1,4 @@
 ---
-import Row from '../../components/Row.astro'
 import Base from '../../layouts/Base.astro'
 import { getCategories } from '../../site'
 
@@ -7,15 +6,17 @@ const categories = await getCategories()
 ---
 
 <Base title="Nice things" description="A collection of nice things, picked by Tim de Vries.">
-  <Row label="Nice things">
-    <ul class="table">
+  <div class="page">
+    <h1 class="enter">Nice things</h1>
+    <ul class="list large">
       {categories.map((category) => (
-        <li>
-          <a href={`/nice-things/${category.id}`} draggable="false">{category.data.title}</a>
-          <span class="detail"></span>
-          <span class="end">({category.data.items.length})</span>
+        <li data-reveal>
+          <a href={`/nice-things/${category.id}`} draggable="false">
+            <span>{category.data.title}</span>
+            <span class="end">({category.data.items.length})</span>
+          </a>
         </li>
       ))}
     </ul>
-  </Row>
+  </div>
 </Base>
