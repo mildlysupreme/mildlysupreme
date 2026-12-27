@@ -1,6 +1,6 @@
 # Mildlysupreme
 
-Source of [mildlysupreme.com](https://www.mildlysupreme.com), the personal site of Tim de Vries. A static [Astro](https://astro.build) site: plain Markdown and one stylesheet. It's black by default, with a button in the top bar for a light version. The only JavaScript sent to visitors is that button, the reveals on scroll, the ticker's speed and the clock on the homepage. Pushing to `main` deploys to production on Vercel.
+Source of [mildlysupreme.com](https://www.mildlysupreme.com), the personal site of Tim de Vries. A static [Astro](https://astro.build) site: plain Markdown and one stylesheet. It's black by default, with a button in the top bar for a light version. The only JavaScript sent to visitors is that button, the full-screen menu on phones, the reveals on scroll, the ticker's speed and the clock on the homepage. Pushing to `main` deploys to production on Vercel.
 
 ## Writing a post
 

@@ -2,7 +2,7 @@ declare global {
   interface Window {
     // Defined in the head of Base.astro, where it runs before the first paint.
     setTheme: (theme: string) => void
-    revealsReady?: boolean
+    siteReady?: boolean
   }
 }
 
@@ -48,6 +48,35 @@ button?.addEventListener('click', () => {
   })
 })
 
+// Menu on phones. The styles and the stagger are in global.css.
+const toggle = document.querySelector<HTMLButtonElement>('.menu')
+const behind = document.querySelectorAll<HTMLElement>('main, .foot')
+
+const setMenu = (open: boolean) => {
+  root.classList.toggle('menu-open', open)
+  toggle?.setAttribute('aria-expanded', String(open))
+  behind.forEach((part) => {
+    part.inert = open
+    part.style.visibility = ''
+  })
+}
+
+toggle?.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')))
+document.querySelector('#nav a[href^="mailto:"]')?.addEventListener('click', () => setMenu(false))
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !root.classList.contains('menu-open')) return
+  setMenu(false)
+  toggle?.focus()
+})
+// Going to another page: the old one is out of sight when the menu lifts.
+addEventListener('pageswap', () => {
+  if (!root.classList.contains('menu-open')) return
+  behind.forEach((part) => (part.style.visibility = 'hidden'))
+})
+// Turning the phone, or coming back with the back button, never finds it open.
+matchMedia('(max-width: 809px)').addEventListener('change', () => setMenu(false))
+addEventListener('pagehide', () => setMenu(false))
+
 // Reveals. Things that scroll into view together arrive as one wave: the gaps
 // get shorter, and a long list never keeps its last row waiting.
 if (root.classList.contains('reveals')) {
@@ -70,8 +99,9 @@ if (root.classList.contains('reveals')) {
   document
     .querySelectorAll('[data-reveal], .prose > :not(h1), .row, .case, .photo, .clock, .foot')
     .forEach((item) => observer.observe(item))
-  window.revealsReady = true
 }
+
+window.siteReady = true
 
 // The ticker slows down under the pointer instead of stopping dead.
 const ticker = document.querySelector('.strip ul')

@@ -53,9 +53,10 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/')
         } catch {}
         if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
           root.classList.add('reveals')
-          // If the script behind the reveals never arrives, show everything.
-          setTimeout(() => window.revealsReady || root.classList.remove('reveals'), 3000)
         }
+        root.classList.add('js')
+        // If the script behind the menu and the reveals never arrives, do without.
+        setTimeout(() => window.siteReady || root.classList.remove('js', 'reveals'), 3000)
       })()
     </script>
     <title>{pageTitle}</title>
@@ -84,21 +85,29 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/')
   <body>
     <header class="topbar">
       <a href="/" class="home" draggable="false">{siteName}</a>
-      <nav>
+      <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav">
         {nav.map(({ href, label }) => (
-          <a href={href} class:list={['secondary', { active: isActive(href) }]} draggable="false">
-            {label}
+          <a
+            href={href}
+            class:list={['secondary', { active: isActive(href) }]}
+            aria-current={isActive(href) ? 'page' : undefined}
+            draggable="false"
+          >
+            <span class="text">{label}</span>
             {isActive(href) && <span class="mark" />}
           </a>
         ))}
-        <a href={`mailto:${email}`} draggable="false">Contact</a>
-        <button type="button" class="theme" aria-label="Switch between light and dark" title="Light or dark">
-          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
-            <circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5" />
-            <path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor" />
-          </svg>
-        </button>
+        <a href={`mailto:${email}`} draggable="false"><span class="text">Contact</span></a>
       </nav>
+      <button type="button" class="theme" aria-label="Switch between light and dark" title="Light or dark">
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+          <circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor" />
+        </svg>
+      </button>
     </header>
     <main>
       <slot />
