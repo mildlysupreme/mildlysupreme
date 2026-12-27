@@ -1,5 +1,5 @@
-// Work shown on the homepage. Cases come from teqqed.com/work; only the name,
-// a one-liner and services are shown, with a link to the case itself.
+// Work, products and clients.
+import type { ImageMetadata } from 'astro'
 import alvesta from '../assets/cases/alvesta-living.jpg'
 import atlas from '../assets/cases/atlas-land.jpg'
 import hypeling from '../assets/cases/hypeling.jpg'
@@ -25,55 +25,124 @@ import transdevLogo from '../assets/clients/transdev.webp'
 import vonderLogo from '../assets/clients/vonder.svg'
 import workspace365Logo from '../assets/clients/workspace-365.svg'
 
-// Shown with an image, in this order.
-export const selectedWork = [
+// Shown with an image on the homepage, in this order. Each has a page at
+// /work/<slug>; its images are in src/assets/cases/<slug>, listed here with a
+// description of what they show.
+interface Work {
+  name: string
+  slug: string
+  headline: string
+  text: string[]
+  services: string[]
+  site?: string
+  image: ImageMetadata
+  shots: [file: string, alt: string][]
+}
+
+export const selectedWork: Work[] = [
   {
     name: 'Vonder',
-    url: 'https://www.teqqed.com/work/vonder',
-    headline: 'Scaling a global living brand',
-    line: 'A long-term brand and product partnership across Europe, the Middle East and the United States.',
+    slug: 'vonder',
+    headline: 'One brand for homes in many cities',
+    text: [
+      'Vonder runs flexible, community-led homes in Europe, the Middle East and the United States.',
+      "After years of working together, we renewed the brand and designed what's behind it: the app, dashboards for tenants and investors, and a base for the web app that their own team keeps building on.",
+    ],
     services: ['Brand Strategy', 'Brand Identity', 'Product Design'],
+    site: 'https://vondereurope.com',
     image: vonder,
+    shots: [
+      ['app', 'The Vonder app with an upcoming payment and an invoice'],
+      ['website', 'The Vonder website showing a building in Shoreditch'],
+      ['facade', 'A Vonder campaign wrapped around the corner of a building'],
+      ['wall', 'A long Vonder poster wall under a bridge'],
+    ],
   },
   {
     name: 'Hypeling',
-    url: 'https://www.teqqed.com/work/hypeling',
-    headline: 'Good brands. Great creators. Better content.',
-    line: 'A brand and digital experience bringing brands and creators together.',
+    slug: 'hypeling',
+    headline: 'From brief to feed',
+    text: [
+      'One of my own companies: brands post a brief, creators answer with an idea and a price.',
+      'Warm cream, deep ink and a bright purple hold it together, from the platform to posters. The official launch is planned for Q1 2027, so the campaigns shown are examples.',
+    ],
     services: ['Brand Identity', 'Web Design', 'Product Design'],
+    site: 'https://www.hypeling.com',
     image: hypeling,
+    shots: [
+      ['website', 'The Hypeling homepage with a list of pitches from creators'],
+      ['poster', 'A Hypeling poster with a creator in a station'],
+      ['campaign', 'The form for a new campaign on Hypeling'],
+      ['creators', 'The phone view where creators find deals'],
+    ],
   },
   {
     name: 'Numa',
-    url: 'https://www.teqqed.com/work/numa',
-    headline: 'Clinical data you can trust',
-    line: 'An editorial platform for decentralized clinical trials, built on dense biomarker data.',
+    slug: 'numa',
+    headline: 'Trial data you can read at a glance',
+    text: [
+      'Numa collects and analyzes movement data for clinical trials that run from home.',
+      'We put order in the numbers and gave it a calm, editorial look, far from the usual medical software.',
+    ],
     services: ['Brand Identity', 'Product Design', 'Development'],
+    site: 'https://numahealth.framer.ai',
     image: numa,
+    shots: [
+      ['portrait', 'A close portrait with yellow tracking dots and the line Making health measurable'],
+      ['colours', 'The Numa palette: violet, celadon, mint and lime'],
+      ['charts', 'Three example charts in the Numa style'],
+    ],
   },
   {
     name: 'Alvesta Living',
-    url: 'https://www.teqqed.com/work/alvesta-living',
-    headline: 'Country estates, presented with care',
-    line: 'Digital identity and a bespoke web experience for a luxury country estate brokerage.',
+    slug: 'alvesta-living',
+    headline: 'Country homes, without the rush',
+    text: [
+      'A small agency for country homes and private estates that wanted to feel like an advisor, not a feed of listings.',
+      'Clay, saddle brown and ivory, large photography and plenty of space give every estate its own story.',
+    ],
     services: ['Brand Identity', 'Product Design', 'Development'],
     image: alvesta,
+    shots: [
+      ['website', 'The Alvesta Living website with the headline Calm & Character'],
+      ['monogram', 'The Alvesta Living monogram in brown on ivory'],
+      ['colours', 'The Alvesta Living palette: clay, saddle brown, yellow and off-white'],
+      ['cards', 'Four overlapping cards in the Alvesta Living style'],
+    ],
   },
   {
     name: 'Atlas.land',
-    url: 'https://www.teqqed.com/work/atlas-land',
-    headline: 'Beyond the listing',
-    line: 'An AI-powered real estate platform that helps buyers understand what truly matters.',
+    slug: 'atlas-land',
+    headline: 'House hunting that starts with you',
+    text: [
+      'Atlas.land asks what matters to you before it shows you a home. AI then picks a few and explains why.',
+      'I designed the brand and the product around a conversation next to a map, in calm colours from nature.',
+    ],
     services: ['Brand Identity', 'Product Design', 'AI'],
     image: atlas,
+    shots: [
+      ['map', 'Atlas.land with a conversation next to a map of Barcelona'],
+      ['start', 'The Atlas.land start screen with one question field'],
+      ['chat', 'Suggested homes inside a conversation'],
+      ['social', 'Two Atlas.land social posts'],
+    ],
   },
   {
     name: 'Soren',
-    url: 'https://www.teqqed.com/work/soren',
-    headline: 'Mediterranean architecture as an identity',
-    line: 'A contemporary real estate identity, from logo to guidelines.',
+    slug: 'soren',
+    headline: 'Mediterranean light as a brand',
+    text: [
+      'A concept identity for a developer of homes by the sea.',
+      'Courtyards and paths became soft shapes in coastal blue, warm neutrals and lavender. Premium, without the usual dark palette.',
+    ],
     services: ['Branding', 'Brand Identity', 'Brand Guidelines'],
     image: soren,
+    shots: [
+      ['billboard', 'A Soren billboard along a street'],
+      ['colours', 'The Soren palette: blue, beige, lavender and white'],
+      ['social', 'A Soren social post for newly launched homes'],
+      ['cards', 'A stack of Soren cards with rounded shapes'],
+    ],
   },
 ]
 
