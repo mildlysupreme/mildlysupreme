@@ -10,6 +10,8 @@ const thoughts = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     description: z.string(),
+    // The panel on the post's card, see src/components/Art.astro.
+    art: z.enum(['elitice', 'hypeling', 'mxxrs']).optional(),
     draft: z.boolean().default(false),
   }),
 })

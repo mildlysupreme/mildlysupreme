@@ -1,30 +1,46 @@
 ---
 import { render } from 'astro:content'
-import Row from '../../components/Row.astro'
+import Art from '../../components/Art.astro'
 import Base from '../../layouts/Base.astro'
 import { formatDate, getPosts } from '../../site'
 
 export async function getStaticPaths() {
   const posts = await getPosts()
 
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }))
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, others: posts.filter(({ id }) => id !== post.id).slice(0, 3) },
+  }))
 }
 
-const { post } = Astro.props
-const { title, description, date } = post.data
+const { post, others } = Astro.props
+const { title, description, date, art } = post.data
 const { Content } = await render(post)
 ---
 
 <Base title={title} description={description} type="article" publishedTime={date}>
-  <Row>
-    <p slot="label" class="crumbs">
-      <a href="/thoughts">Thoughts</a>
-      <span aria-hidden="true">/</span>
-      <time datetime={date.toISOString()}>{formatDate(date)}</time>
-    </p>
-    <article class="prose">
+  <article class="page post">
+    <header class="enter">
       <h1>{title}</h1>
+      <time class="dim" datetime={date.toISOString()}>{formatDate(date)}</time>
+    </header>
+    <Art name={art} id={post.id} />
+    <div class="prose enter" style="--delay: 90ms; --rise: 12px">
       <Content />
-    </article>
-  </Row>
+    </div>
+  </article>
+  {others.length > 0 && (
+    <nav class="more" aria-label="More thoughts">
+      <ul class="list">
+        {others.map((other) => (
+          <li data-reveal>
+            <a href={`/thoughts/${other.id}`}>
+              <span>{other.data.title}</span>
+              <span class="end">{formatDate(other.data.date)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
 </Base>

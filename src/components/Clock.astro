@@ -1,0 +1,56 @@
+---
+// The panel at the top of the homepage: a clock with the time in Heerenveen, on
+// the colour its sky roughly has at that hour. --t is the number of seconds
+// since midnight; the stylesheet turns it into the three angles.
+const ticks = Array.from({ length: 60 }, (_, i) => i)
+---
+
+<div class="panel" id="clock" data-sky="day" style="--t: 36600" role="img" aria-label="Clock showing the time in Heerenveen">
+  <svg viewBox="0 0 200 200" aria-hidden="true">
+    <circle class="dial" cx="100" cy="100" r="98" />
+    {ticks.map((i) => (
+      <line
+        class:list={['tick', { hour: i % 5 === 0 }]}
+        x1="100"
+        y1="10"
+        x2="100"
+        y2={i % 5 === 0 ? 24 : 15}
+        transform={`rotate(${i * 6} 100 100)`}
+      />
+    ))}
+    <g class="set">
+      <line class="hand h" x1="100" y1="112" x2="100" y2="50" />
+      <line class="hand m" x1="100" y1="112" x2="100" y2="24" />
+    </g>
+    <g class="hand s">
+      <line x1="100" y1="124" x2="100" y2="22" />
+      <circle cx="100" cy="100" r="4" />
+    </g>
+  </svg>
+  <p>Heerenveen</p>
+</div>
+
+<script is:inline>
+  // Runs before the panel is painted, so it never shows the wrong time or colour.
+  ;(() => {
+    const clock = document.getElementById('clock')
+    const [h, m, s] = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Amsterdam',
+      timeStyle: 'medium',
+    })
+      .format(new Date())
+      .split(':')
+      .map(Number)
+    const midnight = Date.now() - (h * 3600 + m * 60 + s) * 1000
+    const tick = () => {
+      // Keeps counting past midnight, so the hands never spin back.
+      const t = Math.floor((Date.now() - midnight) / 1000)
+      const hour = Math.floor(t / 3600) % 24
+      clock.style.setProperty('--t', t)
+      clock.dataset.sky =
+        hour < 6 || hour >= 22 ? 'night' : hour < 9 ? 'dawn' : hour < 17 ? 'day' : 'dusk'
+    }
+    tick()
+    setInterval(tick, 1000)
+  })()
+</script>

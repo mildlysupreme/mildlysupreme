@@ -1,53 +1,65 @@
 // Work shown on the homepage. Cases come from teqqed.com/work; only the name,
-// a one-liner and services are shown, no case details.
+// a headline and services are shown, with a link to the case itself.
 import alvesta from '../assets/cases/alvesta-living.jpg'
 import atlas from '../assets/cases/atlas-land.jpg'
 import hypeling from '../assets/cases/hypeling.jpg'
 import numa from '../assets/cases/numa.jpg'
 import soren from '../assets/cases/soren.jpg'
 import vonder from '../assets/cases/vonder.jpg'
+import airfranceLogo from '../assets/clients/airfrance.webp'
+import breathelabsLogo from '../assets/clients/breathelabs.svg'
+import heattransformersLogo from '../assets/clients/heattransformers.webp'
+import indiviLogo from '../assets/clients/indivi.svg'
+import klmLogo from '../assets/clients/klm.svg'
+import lrcGroupLogo from '../assets/clients/lrc-group.svg'
+import nexLogo from '../assets/clients/nex.webp'
+import nsLogo from '../assets/clients/ns.svg'
+import puurspanjeLogo from '../assets/clients/puurspanje.webp'
+import pwcLogo from '../assets/clients/pwc.svg'
+import transdevLogo from '../assets/clients/transdev.webp'
+import vonderLogo from '../assets/clients/vonder.svg'
 
 // Shown with an image, in this order.
 export const selectedWork = [
   {
     name: 'Vonder',
+    url: 'https://www.teqqed.com/work/vonder',
     headline: 'Scaling a global living brand',
-    line: 'A long-term brand and product partnership across Europe, the Middle East and the United States.',
     services: ['Brand Strategy', 'Brand Identity', 'Product Design'],
     image: vonder,
   },
   {
     name: 'Hypeling',
+    url: 'https://www.teqqed.com/work/hypeling',
     headline: 'Good brands. Great creators. Better content.',
-    line: 'A brand and digital experience bringing brands and creators together.',
     services: ['Brand Identity', 'Web Design', 'Product Design'],
     image: hypeling,
   },
   {
     name: 'Numa',
+    url: 'https://www.teqqed.com/work/numa',
     headline: 'Clinical data you can trust',
-    line: 'An editorial platform for decentralized clinical trials, built on dense biomarker data.',
     services: ['Brand Identity', 'Product Design', 'Development'],
     image: numa,
   },
   {
     name: 'Alvesta Living',
+    url: 'https://www.teqqed.com/work/alvesta-living',
     headline: 'Country estates, presented with care',
-    line: 'Digital identity and a bespoke web experience for a luxury country estate brokerage.',
     services: ['Brand Identity', 'Product Design', 'Development'],
     image: alvesta,
   },
   {
     name: 'Atlas.land',
+    url: 'https://www.teqqed.com/work/atlas-land',
     headline: 'Beyond the listing',
-    line: 'An AI-powered real estate platform that helps buyers understand what truly matters.',
     services: ['Brand Identity', 'Product Design', 'AI'],
     image: atlas,
   },
   {
     name: 'Soren',
+    url: 'https://www.teqqed.com/work/soren',
     headline: 'Mediterranean architecture as an identity',
-    line: 'A contemporary real estate identity, from logo to guidelines.',
     services: ['Branding', 'Brand Identity', 'Brand Guidelines'],
     image: soren,
   },
@@ -74,10 +86,12 @@ export const moreWork = [
 // Things I'm building myself.
 export const ventures = [
   { name: 'Teqqed', domain: 'teqqed.com', url: 'https://www.teqqed.com', line: 'My studio for strategy, design, engineering and AI. Since 2015.' },
+  { name: 'Hypeling', domain: 'hypeling.com', url: 'https://www.hypeling.com', line: 'A UGC platform where creators film, post, edit and clip for brands.' },
+  { name: 'Elitice', domain: 'elitice.com', url: 'https://www.elitice.com', line: 'Skills, tools and a member chat for people who sell homes, cars and luxury.' },
+  { name: 'MXXRS', domain: 'mxxrs.com', url: 'https://mxxrs.com', line: 'Apparel and drinks for people who train like athletes and work like founders.' },
   { name: 'Schematic', domain: 'schematic.org', url: 'https://www.schematic.org', line: 'A visual platform for mapping businesses, products and complex systems.' },
   { name: 'Localtalent.now', domain: 'localtalent.now', url: 'https://www.localtalent.now', line: 'Making skilled people easier to find close to home.' },
   { name: 'Fryslân.club', domain: 'fryslan.club', url: 'https://fryslan.club', line: 'Putting Frisian companies, organizations and initiatives on the map.' },
-  { name: 'Elitice', domain: 'elitice.com', url: 'https://www.elitice.com', line: 'Find people to spar with and learn from in real estate, luxury and automotive.' },
   { name: 'Killerhabits', domain: 'killerhabits.app', url: 'https://killerhabits.app', line: 'A habit tracker for building routines, quitting bad patterns and sharing progress.' },
   { name: 'Chatsy', domain: 'chatsy.org', url: 'https://www.chatsy.org', line: 'AI chatbots that answer from your own content, around the clock.' },
 ]
@@ -102,6 +116,23 @@ export const clients = [
   'Netmaker',
   'Workspace 365',
   'Puurspanje',
+]
+
+// The ticker on the homepage. Each logo is drawn in the text colour, so only its shape counts.
+// Heights are in pixels, set by eye so the logos look equally large.
+export const clientLogos = [
+  { name: 'Air France', logo: airfranceLogo, height: 14 },
+  { name: 'KLM', logo: klmLogo, height: 36 },
+  { name: 'PwC', logo: pwcLogo, height: 34 },
+  { name: 'NS', logo: nsLogo, height: 28 },
+  { name: 'Transdev', logo: transdevLogo, height: 30 },
+  { name: 'LRC Group', logo: lrcGroupLogo, height: 36 },
+  { name: 'NEX', logo: nexLogo, height: 28 },
+  { name: 'HeatTransformers', logo: heattransformersLogo, height: 27 },
+  { name: 'Vonder', logo: vonderLogo, height: 17 },
+  { name: 'Breathelabs', logo: breathelabsLogo, height: 22 },
+  { name: 'Indivi', logo: indiviLogo, height: 28 },
+  { name: 'Puurspanje', logo: puurspanjeLogo, height: 22 },
 ]
 
 export const email = 'tim@teqqed.com'
