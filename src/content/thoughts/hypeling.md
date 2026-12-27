@@ -2,7 +2,6 @@
 title: Hypeling, from first page to first campaign
 date: 2026-12-27
 description: How Hypeling became a UGC platform this autumn, and what happens before the official launch in Q1 2027.
-art: hypeling
 ---
 
 Hypeling is a UGC platform. A brand posts a brief, creators answer with an idea and a price, and the brand only pays for the ones it books.

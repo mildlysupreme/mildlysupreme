@@ -1,53 +1,95 @@
 declare global {
   interface Window {
-    // Defined in the head of Base.astro, where they run before the first paint.
-    setTheme: (theme?: string) => void
-    isDark: () => boolean
+    // Defined in the head of Base.astro, where it runs before the first paint.
+    setTheme: (theme: string) => void
+    revealsReady?: boolean
   }
 }
 
+const root = document.documentElement
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 
-// Theme button. Picking what the system already uses goes back to following it.
-document.querySelector('.theme')?.addEventListener('click', () => {
-  const next = window.isDark() ? 'light' : 'dark'
-  const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  const apply = () => window.setTheme(next === system ? undefined : next)
+// Theme button: the other theme opens up as a circle from the button.
+const button = document.querySelector<HTMLButtonElement>('.theme')
+let latest: ViewTransition | undefined
+
+button?.addEventListener('click', () => {
+  const next = root.dataset.theme === 'light' ? 'dark' : 'light'
+  const apply = () => window.setTheme(next)
 
   try {
-    if (next === system) localStorage.removeItem('theme')
-    else localStorage.setItem('theme', next)
+    localStorage.setItem('theme', next)
   } catch {}
 
   if (calm || !document.startViewTransition) return apply()
-  // Cross-fade the page as one picture instead of every panel by itself.
-  const root = document.documentElement
+
+  const box = button.getBoundingClientRect()
+  const x = box.left + box.width / 2
+  const y = box.top + box.height / 2
+  const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+
   root.classList.add('switching')
-  document.startViewTransition(apply).finished.finally(() => root.classList.remove('switching'))
+  const change = document.startViewTransition(apply)
+  latest = change
+  change.ready
+    .then(() =>
+      root.animate(
+        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+        {
+          duration: 700,
+          easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
+          pseudoElement: '::view-transition-new(root)',
+        }
+      )
+    )
+    .catch(() => {})
+  change.finished.finally(() => {
+    if (latest === change) root.classList.remove('switching')
+  })
 })
 
 // Reveals. Things that scroll into view together arrive as one wave: the gaps
-// get shorter, and a long list never keeps its last row waiting. Without this
-// script nothing is hidden in the first place.
-if (!calm) {
-  const delays = [0, 80, 150, 210, 260, 300, 330, 350]
+// get shorter, and a long list never keeps its last row waiting.
+if (root.classList.contains('reveals')) {
+  const delays = [0, 80, 150, 210, 260, 300, 330, 350, 370, 390]
   const observer = new IntersectionObserver(
     (entries) => {
       let step = 0
       for (const { isIntersecting, target } of entries) {
         if (!isIntersecting) continue
         const item = target as HTMLElement
-        if (item.hasAttribute('data-reveal')) {
+        if (!item.matches('.row, .case, .photo, .clock, .foot')) {
           item.style.setProperty('--delay', `${delays[Math.min(step++, delays.length - 1)]}ms`)
         }
         item.classList.add('in')
         observer.unobserve(item)
       }
     },
-    { rootMargin: '0px 0px -6% 0px' }
+    { rootMargin: '0px 0px -7% 0px' }
   )
-  document.querySelectorAll('[data-reveal], .section').forEach((item) => observer.observe(item))
-  document.documentElement.classList.add('reveals')
+  document
+    .querySelectorAll('[data-reveal], .prose > :not(h1), .row, .case, .photo, .clock, .foot')
+    .forEach((item) => observer.observe(item))
+  window.revealsReady = true
 }
 
-export {}
+// The ticker slows down under the pointer instead of stopping dead.
+const ticker = document.querySelector('.strip ul')
+const run = ticker?.getAnimations()[0]
+
+if (ticker && run && matchMedia('(hover: hover)').matches) {
+  let goal = 1
+  let moving = false
+  const ease = () => {
+    run.playbackRate += (goal - run.playbackRate) * 0.08
+    moving = Math.abs(goal - run.playbackRate) > 0.01
+    if (moving) requestAnimationFrame(ease)
+    else run.playbackRate = goal
+  }
+  const head = (rate: number) => () => {
+    goal = rate
+    if (!moving) ease()
+  }
+  ticker.addEventListener('pointerenter', head(0.2))
+  ticker.addEventListener('pointerleave', head(1))
+}

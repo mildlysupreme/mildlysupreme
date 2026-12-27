@@ -1,11 +1,10 @@
 ---
+import Row from '../components/Row.astro'
 import Base from '../layouts/Base.astro'
 ---
 
 <Base title="Not found">
-  <div class="hero">
-    <span class="dot enter" style="--rise: 0"></span>
-    <h1 class="enter" style="--delay: 60ms">This page does not exist.</h1>
-    <p class="links enter" style="--delay: 150ms; --rise: 8px"><a class="link" href="/">Go home</a></p>
-  </div>
+  <Row label="404">
+    <p>This page does not exist. <a href="/" class="dim draw">Go home</a>.</p>
+  </Row>
 </Base>

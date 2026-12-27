@@ -1,5 +1,5 @@
 // Work shown on the homepage. Cases come from teqqed.com/work; only the name,
-// a headline and services are shown, with a link to the case itself.
+// a one-liner and services are shown, with a link to the case itself.
 import alvesta from '../assets/cases/alvesta-living.jpg'
 import atlas from '../assets/cases/atlas-land.jpg'
 import hypeling from '../assets/cases/hypeling.jpg'
@@ -31,6 +31,7 @@ export const selectedWork = [
     name: 'Vonder',
     url: 'https://www.teqqed.com/work/vonder',
     headline: 'Scaling a global living brand',
+    line: 'A long-term brand and product partnership across Europe, the Middle East and the United States.',
     services: ['Brand Strategy', 'Brand Identity', 'Product Design'],
     image: vonder,
   },
@@ -38,6 +39,7 @@ export const selectedWork = [
     name: 'Hypeling',
     url: 'https://www.teqqed.com/work/hypeling',
     headline: 'Good brands. Great creators. Better content.',
+    line: 'A brand and digital experience bringing brands and creators together.',
     services: ['Brand Identity', 'Web Design', 'Product Design'],
     image: hypeling,
   },
@@ -45,6 +47,7 @@ export const selectedWork = [
     name: 'Numa',
     url: 'https://www.teqqed.com/work/numa',
     headline: 'Clinical data you can trust',
+    line: 'An editorial platform for decentralized clinical trials, built on dense biomarker data.',
     services: ['Brand Identity', 'Product Design', 'Development'],
     image: numa,
   },
@@ -52,6 +55,7 @@ export const selectedWork = [
     name: 'Alvesta Living',
     url: 'https://www.teqqed.com/work/alvesta-living',
     headline: 'Country estates, presented with care',
+    line: 'Digital identity and a bespoke web experience for a luxury country estate brokerage.',
     services: ['Brand Identity', 'Product Design', 'Development'],
     image: alvesta,
   },
@@ -59,6 +63,7 @@ export const selectedWork = [
     name: 'Atlas.land',
     url: 'https://www.teqqed.com/work/atlas-land',
     headline: 'Beyond the listing',
+    line: 'An AI-powered real estate platform that helps buyers understand what truly matters.',
     services: ['Brand Identity', 'Product Design', 'AI'],
     image: atlas,
   },
@@ -66,6 +71,7 @@ export const selectedWork = [
     name: 'Soren',
     url: 'https://www.teqqed.com/work/soren',
     headline: 'Mediterranean architecture as an identity',
+    line: 'A contemporary real estate identity, from logo to guidelines.',
     services: ['Branding', 'Brand Identity', 'Brand Guidelines'],
     image: soren,
   },

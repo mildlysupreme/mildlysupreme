@@ -1,0 +1,12 @@
+---
+// Splits a line into words, so the stylesheet can move or light them one by one.
+interface Props {
+  text: string
+}
+
+const words = Astro.props.text.split(' ')
+---
+
+{words.map((word, i) => (
+  <><span class="word" style={`--i: ${i}; --p: ${(i / words.length).toFixed(3)}`}><span>{word}</span></span>{' '}</>
+))}

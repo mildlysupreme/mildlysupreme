@@ -37,27 +37,25 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/')
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101010" />
+    <meta name="theme-color" content="#000000" />
     <script is:inline>
-      // The theme follows the system until someone picks the other one. Runs
-      // before the first paint, so a page never flashes in the wrong theme.
+      // Runs before the first paint, so a page never flashes in the wrong theme
+      // and nothing shows up before its own reveal.
       ;(() => {
         const root = document.documentElement
-        const system = matchMedia('(prefers-color-scheme: dark)')
-        const colors = [...document.querySelectorAll('meta[name="theme-color"]')]
         window.setTheme = (theme) => {
-          if (theme) root.dataset.theme = theme
-          else delete root.dataset.theme
-          colors.forEach((meta, i) => {
-            meta.content = (theme ? theme === 'dark' : i === 1) ? '#101010' : '#ffffff'
-          })
+          root.dataset.theme = theme
+          document.querySelector('meta[name="theme-color"]').content =
+            theme === 'light' ? '#ffffff' : '#000000'
         }
-        window.isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : system.matches)
         try {
-          const saved = localStorage.getItem('theme')
-          if (saved === 'light' || saved === 'dark') window.setTheme(saved)
+          if (localStorage.getItem('theme') === 'light') window.setTheme('light')
         } catch {}
+        if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('reveals')
+          // If the script behind the reveals never arrives, show everything.
+          setTimeout(() => window.revealsReady || root.classList.remove('reveals'), 3000)
+        }
       })()
     </script>
     <title>{pageTitle}</title>
@@ -88,23 +86,26 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/')
       <a href="/" class="home" draggable="false">{siteName}</a>
       <nav>
         {nav.map(({ href, label }) => (
-          <a href={href} class:list={['draw', { active: isActive(href) }]} draggable="false">{label}</a>
+          <a href={href} class:list={['secondary', { active: isActive(href) }]} draggable="false">
+            {label}
+            {isActive(href) && <span class="mark" />}
+          </a>
         ))}
-        <a href={`mailto:${email}`} class="draw" draggable="false">Contact</a>
+        <a href={`mailto:${email}`} draggable="false">Contact</a>
+        <button type="button" class="theme" aria-label="Switch between light and dark" title="Light or dark">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+            <circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor" />
+          </svg>
+        </button>
       </nav>
-      <button type="button" class="theme" aria-label="Switch between light and dark" title="Light or dark">
-        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-          <circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5" />
-          <path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor" />
-        </svg>
-      </button>
     </header>
     <main>
       <slot />
     </main>
     <footer class="foot">
-      <a class="link" href={`mailto:${email}`}>Email me</a>
-      <span class="dim">© {new Date().getFullYear()}</span>
+      <div><a class="draw" href={`mailto:${email}`}>Email me</a></div>
+      <div>©{new Date().getFullYear()}</div>
     </footer>
     <script>
       import '../scripts/site'
