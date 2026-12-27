@@ -618,7 +618,7 @@ a:active > .photo {
 .strip ul {
   display: flex;
   width: max-content;
-  animation: strip 80s linear infinite;
+  animation: strip 122s linear infinite;
 }
 
 .strip li {

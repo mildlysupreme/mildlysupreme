@@ -48,7 +48,7 @@ Only `name` is required. Images go in `src/content/nice-things/images/` and are 
 
 ## Editing pages
 
-- **Homepage:** `src/pages/index.astro`. The cases, products, clients and contact email it shows live in `src/data/work.ts`, with case images in `src/assets/cases/`. The ticker shows only clients with a logo in `src/assets/clients/`; the others are named under Worked with.
+- **Homepage:** `src/pages/index.astro`. The cases, products, clients and contact email it shows live in `src/data/work.ts`, with case images in `src/assets/cases/`. The logos in the ticker are in `src/assets/clients/`.
 - **Manifesto:** `src/pages/manifesto.astro`.
 - **Look and feel:** `src/styles/global.css`. Every colour is a `light-dark()` pair at the top. The top bar and link-preview tags are in `src/layouts/Base.astro`.
 - **Motion:** add `data-reveal` to anything that should fade in when it scrolls into view. The timing is in `src/scripts/site.ts`. Visitors who ask for less motion see none of it.
