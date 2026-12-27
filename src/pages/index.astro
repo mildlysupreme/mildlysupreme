@@ -5,7 +5,7 @@ import Clock from '../components/Clock.astro'
 import PostCard from '../components/PostCard.astro'
 import Section from '../components/Section.astro'
 import Base from '../layouts/Base.astro'
-import { clients, email, moreWork, selectedWork, ventures } from '../data/work'
+import { clientLogos, clients, email, moreWork, selectedWork, ventures } from '../data/work'
 import { getCategories, getPosts } from '../site'
 
 const posts = await getPosts()
@@ -16,7 +16,7 @@ const categories = await getCategories()
   <div class="hero">
     <span class="dot enter" style="--delay: 0ms; --rise: 0"></span>
     <h1 class="enter" style="--delay: 60ms">
-      Tim de Vries is a serial entrepreneur, investor and fast failer.
+      Tim de Vries is a strategist, designer and builder.
     </h1>
     <p class="enter" style="--delay: 130ms; --rise: 12px">
       Futurist and contrarian from Heerenveen, building companies with AI and people.
@@ -91,8 +91,15 @@ const categories = await getCategories()
     </ul>
     <div class="strip" aria-label="Clients" data-reveal>
       <ul>
-        {[...clients, ...clients].map((name, i) => (
-          <li aria-hidden={i >= clients.length ? 'true' : undefined}>{name}</li>
+        {[...clientLogos, ...clientLogos].map(({ name, logo, height }, i) => (
+          <li aria-hidden={i >= clientLogos.length ? 'true' : undefined}>
+            <span
+              class="client"
+              role="img"
+              aria-label={name}
+              style={`--logo: url("${logo.src}"); height: ${height}px; aspect-ratio: ${logo.width} / ${logo.height}`}
+            />
+          </li>
         ))}
       </ul>
     </div>
@@ -102,8 +109,8 @@ const categories = await getCategories()
     <div class="info">
       <div class="lead" data-reveal>
         <p>
-          I'm Tim, a serial entrepreneur, investor and fast failer. I start things, test them
-          quickly and keep what works.
+          I'm Tim, a strategist, designer and builder. I start things, test them quickly and keep
+          what works.
         </p>
         <p>
           Over the past decade I've grown a digital agency to over $1M in annual revenue, led

@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content'
 export const siteName = 'Mildlysupreme'
 export const author = 'Tim de Vries'
 export const siteDescription =
-  'Tim de Vries is a serial entrepreneur, investor and fast failer. Futurist and contrarian from Heerenveen, building companies with AI and people.'
+  'Tim de Vries is a strategist, designer and builder. Futurist and contrarian from Heerenveen, building companies with AI and people.'
 
 // Published posts, newest first. Drafts only show up in `pnpm dev`.
 export async function getPosts() {

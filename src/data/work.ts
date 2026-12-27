@@ -6,6 +6,18 @@ import hypeling from '../assets/cases/hypeling.jpg'
 import numa from '../assets/cases/numa.jpg'
 import soren from '../assets/cases/soren.jpg'
 import vonder from '../assets/cases/vonder.jpg'
+import airfranceLogo from '../assets/clients/airfrance.webp'
+import breathelabsLogo from '../assets/clients/breathelabs.svg'
+import heattransformersLogo from '../assets/clients/heattransformers.webp'
+import indiviLogo from '../assets/clients/indivi.svg'
+import klmLogo from '../assets/clients/klm.svg'
+import lrcGroupLogo from '../assets/clients/lrc-group.svg'
+import nexLogo from '../assets/clients/nex.webp'
+import nsLogo from '../assets/clients/ns.svg'
+import puurspanjeLogo from '../assets/clients/puurspanje.webp'
+import pwcLogo from '../assets/clients/pwc.svg'
+import transdevLogo from '../assets/clients/transdev.webp'
+import vonderLogo from '../assets/clients/vonder.svg'
 
 // Shown with an image, in this order.
 export const selectedWork = [
@@ -104,6 +116,23 @@ export const clients = [
   'Netmaker',
   'Workspace 365',
   'Puurspanje',
+]
+
+// The ticker on the homepage. Each logo is drawn in the text colour, so only its shape counts.
+// Heights are in pixels, set by eye so the logos look equally large.
+export const clientLogos = [
+  { name: 'Air France', logo: airfranceLogo, height: 14 },
+  { name: 'KLM', logo: klmLogo, height: 36 },
+  { name: 'PwC', logo: pwcLogo, height: 34 },
+  { name: 'NS', logo: nsLogo, height: 28 },
+  { name: 'Transdev', logo: transdevLogo, height: 30 },
+  { name: 'LRC Group', logo: lrcGroupLogo, height: 36 },
+  { name: 'NEX', logo: nexLogo, height: 28 },
+  { name: 'HeatTransformers', logo: heattransformersLogo, height: 27 },
+  { name: 'Vonder', logo: vonderLogo, height: 17 },
+  { name: 'Breathelabs', logo: breathelabsLogo, height: 22 },
+  { name: 'Indivi', logo: indiviLogo, height: 28 },
+  { name: 'Puurspanje', logo: puurspanjeLogo, height: 22 },
 ]
 
 export const email = 'tim@teqqed.com'
