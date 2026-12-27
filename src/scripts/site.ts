@@ -62,7 +62,11 @@ const setMenu = (open: boolean) => {
 }
 
 toggle?.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')))
-document.querySelector('#nav a[href^="mailto:"]')?.addEventListener('click', () => setMenu(false))
+// Contact and, on the homepage, Work don't leave the page.
+document.querySelectorAll<HTMLAnchorElement>('#nav a').forEach((link) => {
+  if (link.hash && link.pathname !== location.pathname) return
+  if (link.hash || link.protocol === 'mailto:') link.addEventListener('click', () => setMenu(false))
+})
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape' || !root.classList.contains('menu-open')) return
   setMenu(false)

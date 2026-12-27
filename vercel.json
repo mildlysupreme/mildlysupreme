@@ -1,5 +1,17 @@
 {
   "framework": "astro",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/manifesto",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/nice-things/:path*",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
 }

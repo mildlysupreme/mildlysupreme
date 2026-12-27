@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets'
+import Row from '../../components/Row.astro'
+import Words from '../../components/Words.astro'
+import { selectedWork } from '../../data/work'
+import Base from '../../layouts/Base.astro'
+
+export function getStaticPaths() {
+  return selectedWork.map((work, i) => ({
+    params: { slug: work.slug },
+    props: { work, next: selectedWork[(i + 1) % selectedWork.length] },
+  }))
+}
+
+const { work, next } = Astro.props
+
+// Images live in src/assets/cases/<slug>/<name>.jpg.
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/cases/*/*.jpg', {
+  eager: true,
+})
+const shots = work.shots.map(([file, alt]) => ({
+  src: files[`../../assets/cases/${work.slug}/${file}.jpg`].default,
+  alt,
+}))
+---
+
+<Base title={work.name} description={work.text[0]}>
+  <Row class="work" contentClass="shots">
+    <Fragment slot="label">
+      <p class="crumbs">
+        <a class="draw" href="/#work">Work</a>
+        <span aria-hidden="true">/</span>
+        <strong>{work.name}</strong>
+      </p>
+      <h1><Words text={work.headline} /></h1>
+      {work.text.map((line) => <p class="line" data-reveal>{line}</p>)}
+      <ul class="tags" data-reveal>
+        {work.services.map((service) => <li>{service}</li>)}
+      </ul>
+      {work.site && (
+        <a class="underline" data-reveal href={work.site}>Visit {new URL(work.site).hostname.replace('www.', '')}</a>
+      )}
+    </Fragment>
+    <div class="shot cover" style={`view-transition-name: case-${work.slug}`}>
+      <Image
+        src={work.image}
+        alt={work.name}
+        widths={[800, 1200, 1600, 1920]}
+        sizes="(min-width: 810px) 70vw, 100vw"
+        loading="eager"
+      />
+    </div>
+    {shots.map(({ src, alt }) => (
+      <div class="photo">
+        <div class="shot">
+          <Image src={src} alt={alt} widths={[600, 1000, 1600]} sizes="(min-width: 810px) 35vw, 100vw" loading="lazy" />
+        </div>
+      </div>
+    ))}
+  </Row>
+
+  <Row label="Next">
+    <ul class="table">
+      <li data-reveal>
+        <a href={`/work/${next.slug}`}><span class="name">{next.name}</span></a>
+        <span class="detail">{next.headline}</span>
+      </li>
+    </ul>
+  </Row>
+</Base>

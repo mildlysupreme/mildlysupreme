@@ -360,10 +360,6 @@ img {
   color: var(--muted);
 }
 
-.case .line {
-  color: var(--dim);
-}
-
 .shot {
   display: block;
   overflow: hidden;
@@ -400,6 +396,76 @@ img {
   font-weight: 500;
   line-height: 10px;
   letter-spacing: 0.3px;
+}
+
+/* Case page: the text stays in view on the left while the images pass */
+
+.work > .label {
+  align-self: start;
+}
+
+.work h1 {
+  margin: 28px 0 14px;
+  text-wrap: balance;
+  color: var(--fg);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.work .line {
+  max-width: 340px;
+  text-wrap: pretty;
+  color: var(--muted);
+}
+
+.work .underline {
+  color: var(--fg);
+}
+
+.work .line + .line {
+  margin-top: 10px;
+}
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-content: start;
+}
+
+.shots > :first-child,
+.shots > :last-child:nth-child(even) {
+  grid-column: 1 / -1;
+}
+
+.cover {
+  aspect-ratio: 960 / 636;
+}
+
+.cover img {
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 810px) {
+  .work > .label {
+    position: sticky;
+    top: 67px;
+  }
+}
+
+@media (max-width: 809px) {
+  .shots {
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .shots {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Tables: name, detail, and a grey value on the right */
@@ -725,7 +791,7 @@ pre {
   margin-top: 60px;
 }
 
-.photo + .photo {
+.thing .photo + .photo {
   margin-top: 10px;
 }
 
@@ -1008,11 +1074,8 @@ pre {
 }
 
 /* Pages cross-fade. The bar stays put, the line under the current page slides to
-   the next one, and a post title grows out of its row in the list. */
-
-@view-transition {
-  navigation: auto;
-}
+   the next one, a post title grows out of its row in the list, and a case image
+   glides into its page. Switched on in the head of Base.astro. */
 
 .topbar {
   view-transition-name: topbar;
@@ -1073,7 +1136,7 @@ pre {
   }
 
   .table:hover li:not(:hover),
-  .columns ul:hover li:not(:hover) {
+  .columns ul:has(a):hover li:not(:hover) {
     opacity: 0.45;
   }
 
@@ -1173,11 +1236,11 @@ pre {
     animation: draw 1.4s var(--ease) var(--delay, 0s) backwards;
   }
 
-  .reveals .row:not(.in) > .label {
+  .reveals .row:not(.in, .work) > .label {
     opacity: 0;
   }
 
-  .reveals .row:not(.hero).in > .label {
+  .reveals .row:not(.hero, .work).in > .label {
     animation: fade-in 0.8s ease 0.1s backwards;
   }
 

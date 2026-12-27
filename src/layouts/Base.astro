@@ -25,11 +25,13 @@ const canonical = new URL(path, Astro.site).href.replace(/\/$/, '')
 const ogImage = new URL('/og.png', Astro.site)
 
 const nav = [
+  { href: '/#work', label: 'Work' },
   { href: '/thoughts', label: 'Thoughts' },
-  { href: '/manifesto', label: 'Manifesto' },
-  { href: '/nice-things', label: 'Nice things' },
 ]
-const isActive = (href: string) => path === href || path.startsWith(href + '/')
+const isActive = (href: string) => {
+  const section = href.replace('#', '')
+  return path === section || path.startsWith(section + '/')
+}
 ---
 
 <!doctype html>
@@ -59,6 +61,12 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/')
         setTimeout(() => window.siteReady || root.classList.remove('js', 'reveals'), 3000)
       })()
     </script>
+    <style is:inline>
+      /* Here and not in the stylesheet, so it's known before the first paint. */
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />

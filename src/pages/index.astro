@@ -8,7 +8,7 @@ import { formatDate, getCategories, getPosts } from '../site'
 
 const posts = await getPosts()
 
-// Interests in three columns, each linking to its Nice things category.
+// Interests in three columns. The names come from the Nice things categories.
 const categories = await getCategories()
 const byId = (id: string) => categories.find((category) => category.id === id)
 const interestColumns = [
@@ -49,17 +49,16 @@ const interestColumns = [
     {selectedWork.map((work, i) => (
       <article class="case">
         <div class="caption">
-          <p><a class="draw" href={work.url}>{work.name}</a></p>
+          <p><a class="draw" href={`/work/${work.slug}`}>{work.name}</a></p>
           <p class="headline">{work.headline}</p>
-          <p class="line">{work.line}</p>
           <ul class="tags">
             {work.services.map((service, j) => <li style={`--i: ${j}`}>{service}</li>)}
           </ul>
         </div>
-        <a class="shot" href={work.url} tabindex="-1">
+        <a class="shot" href={`/work/${work.slug}`} tabindex="-1" style={`view-transition-name: case-${work.slug}`}>
           <Image
             src={work.image}
-            alt={`${work.name}, work by Teqqed`}
+            alt={work.name}
             widths={[800, 1200, 1600, 1920]}
             sizes="(min-width: 1200px) 960px, (min-width: 810px) 70vw, 100vw"
             loading={i === 0 ? 'eager' : 'lazy'}
@@ -105,7 +104,7 @@ const interestColumns = [
       </p>
       <p data-reveal>
         Teqqed, my studio, is where much of that turns into real products, brands and systems.
-        The rest lives here: writing, building, and a growing collection of nice things.
+        The rest lives here.
       </p>
     </div>
   </Row>
@@ -116,10 +115,7 @@ const interestColumns = [
         <h3>{column.title}</h3>
         <ul>
           {column.items.map((category) => (
-            <li>
-              <a class="draw" href={`/nice-things/${category.id}`}>{category.data.title}</a>
-              {category.data.items.length > 0 && <span class="count">{category.data.items.length}</span>}
-            </li>
+            <li>{category.data.title}</li>
           ))}
         </ul>
       </div>
@@ -128,11 +124,6 @@ const interestColumns = [
 
   <Row label="Writing">
     <ul class="table posts">
-      <li data-reveal>
-        <a href="/manifesto"><span class="name">Manifesto</span></a>
-        <span class="detail">For a more human future</span>
-        <span class="end">2026</span>
-      </li>
       {posts.map((post) => (
         <li data-reveal>
           <a href={`/thoughts/${post.id}`}><span class="name" style={`view-transition-name: post-${post.id}`}>{post.data.title}</span></a>
